@@ -1,137 +1,97 @@
-import { useRef } from "react"
+import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
+import EncabezadoPagina from '../components/EncabezadoPagina'
+import Icono from '../components/Iconos'
+import { sitio } from '../data/sitio'
+
+// Datos de EmailJS (la clave pública está pensada para usarse en el navegador).
+const EMAILJS = {
+  servicio: 'service_vzuw6bs',
+  plantilla: 'template_v261zhr',
+  clavePublica: 'oYHBrTg4lMJT0Y2NC',
+}
+
+const claseCampo = 'mt-1 w-full rounded-lg border border-tinta/20 bg-white px-4 py-3 text-base focus:border-rojo focus:outline-none focus:ring-2 focus:ring-rojo/20'
 
 export default function Contacto() {
+  const formulario = useRef(null)
+  const [estado, setEstado] = useState('inicial') // inicial | enviando | enviado | error
 
-  const refForm = useRef()
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    //console.log(refForm.current)
-    const serviceId = "service_vzuw6bs"
-    const templateId = "template_v261zhr"
-    const apikey = "oYHBrTg4lMJT0Y2NC"
-
-    emailjs.sendForm(serviceId, templateId, refForm.current, apikey)
-    .then( result => console.log(result.text) )
-    .catch( error => console.log(error) )
+  const enviar = async (evento) => {
+    evento.preventDefault()
+    setEstado('enviando')
+    try {
+      await emailjs.sendForm(EMAILJS.servicio, EMAILJS.plantilla, formulario.current, { publicKey: EMAILJS.clavePublica })
+      setEstado('enviado')
+      formulario.current.reset()
+    } catch {
+      setEstado('error')
+    }
   }
+
   return (
-    <div className="bg-cover bg-center bg-[url('/data/fondo-contacto.jpg')]">
-      <div className="mx-[10%] flex flex-col
-                      md:flex-row md:justify-evenly md:mx-[10%]
-                      xl:mx-[5%]">
-        <div className="w-full my-10 p-4 flex flex-col items-center bg-[#555555]/40 border border-[#ffb9b9] rounded-md shadow-xl
-        md:w-[50%] md:my-10 md:p-6
-        lg:w-[45%]
-        xl:w-[35%] xl:my-16
-        min-[1450px]:w-[30%]
-        min-[2000px]:w-[20%]">
-          <h1 className="text-[16px] text-[whitesmoke] font-semibold text-center mb-2
-          md:text-[18px]
-          lg:text-[22px] lg:mb-4
-          xl:text-[28px]">
-            Información</h1>
-            <h2 className="flex text-[14px] text-[whitesmoke] mb-2 font-semibold
-          md:text-[16px]
-          lg:text-[18px]">
-            Presidenta:
-          </h2>
-          <h2 className="flex text-[14px] text-[whitesmoke] mb-2
-          md:text-[16px]
-          lg:text-[18px]">
-            Teresa Hiramatsu
-          </h2>
-          <h2 className="flex text-[14px] text-[whitesmoke] mb-2 font-semibold
-          md:text-[16px]
-          lg:text-[18px]">
-            Vice-presidenta:
-          </h2>
-          <h2 className="flex text-[14px] text-[whitesmoke] mb-2
-          md:text-[16px]
-          lg:text-[18px]">
-            Nako Kanashiro
-          </h2>
-          <h2 className="flex text-[14px] text-[whitesmoke] mb-2
-          md:text-[16px]
-          lg:text-[18px]">
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              viewBox="0 0 384 512"
-              className="w-[14px] mr-2 fill-[whitesmoke]
-              md:w-[16px]
-              lg:w-[18px] lg:mr-3">
-                <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
-            </svg>
-            Ciudad de Mendoza
-          </h2>
-          <h2 className="flex text-[14px] text-[whitesmoke] mb-2
-          md:text-[16px]
-          lg:text-[18px]">
-            <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 448 512"
-            className="w-[16px] mr-2 fill-[whitesmoke]
-            md:w-[18px]
-            lg:w-[20px] lg:mr-3">
-              <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
-            </svg>
-            +54 9 261 247-2047
-          </h2>
-        </div>
-        <div className="w-full
-        md:w-[50%] md:ml-10
-        lg:w-[45%]
-        xl:w-[35%]
-        min-[1450px]:w-[30%]
-        min-[2000px]:w-[20%]">
-          <form 
-            ref={refForm} 
-            action="" 
-            onSubmit={handleSubmit} 
-            className="flex flex-col mb-10 p-4 bg-[#555555]/40 border border-[#ffb9b9] rounded-md shadow-xl
-            md:my-10 md:p-6
-            xl:my-16">
-            <h1 className="text-center text-[whitesmoke] font-semibold text-[16px]
-            md:text-[18px]
-            lg:text-[22px]
-            xl:text-[28px]">
-              Contáctanos
-            </h1>
-            <input 
-              type="text" 
-              name="from_name" 
-              placeholder="Nombre y Apellido" 
-              className="text-[14px] placeholder:text-[14px] m-2 px-2 py-1 bg-white/80 border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-blue-300
-              md:text-18px md:px-3 md:py-2" 
-            />
-            <input 
-              type="email" 
-              name="from_email" 
-              id="from_email" 
-              placeholder="E-mail" 
-              className="text-[14px] placeholder:text-[14px] m-2 px-2 py-1 bg-white/80 border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-blue-300
-              md:text-18px md:px-3 md:py-2"
-            />
-            <textarea 
-              name="message" 
-              id="" 
-              cols="30" 
-              rows="8" 
-              maxLength={200} 
-              placeholder="Tu mensaje" 
-              className="text-[14px] placeholder:text-[14px] m-2 px-2 py-1 bg-white/80 border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-blue-300
-              md:text-18px md:px-3 md:py-2">
-            </textarea>
-            <button 
-              className="w-1/2 self-center text-[14px] m-2 px-2 py-1 border border-slate-300 bg-[#ffa899]/80 text-[#333] rounded-md cursor-pointer hover:bg-[tomato] hover:text-white
-              md:m-2 md:px-3 md:py-2">
-              Enviar!
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-    
+    <>
+      <EncabezadoPagina
+        etiqueta="Contacto"
+        titulo="Escribinos"
+        bajada="¿Querés sumarte, proponer una actividad o tenés una consulta? Te respondemos a la brevedad."
+      />
+
+      <section className="contenedor grid gap-12 py-16 md:grid-cols-5">
+        <aside className="md:col-span-2">
+          <h2 className="text-2xl font-bold">Información</h2>
+          <dl className="mt-6 space-y-4">
+            {sitio.comision.map((p) => (
+              <div key={p.cargo}>
+                <dt className="text-sm font-semibold uppercase tracking-wide text-piedra">{p.cargo}</dt>
+                <dd className="text-lg">{p.nombre}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-8 space-y-3">
+            <li className="flex items-center gap-3">
+              <Icono nombre="Ubicacion" className="h-5 w-5 text-rojo" />
+              {sitio.ubicacion}
+            </li>
+            <li>
+              <a href={sitio.whatsappLink} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-rojo">
+                <Icono nombre="WhatsApp" className="h-5 w-5 text-rojo" />
+                {sitio.whatsapp}
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <form ref={formulario} onSubmit={enviar} className="rounded-2xl border border-tinta/10 bg-white p-6 md:col-span-3 md:p-8">
+          <div className="grid gap-5">
+            <label className="block">
+              <span className="text-sm font-semibold">Nombre y apellido</span>
+              <input type="text" name="from_name" required autoComplete="name" className={claseCampo} />
+            </label>
+            <label className="block">
+              <span className="text-sm font-semibold">Correo electrónico</span>
+              <input type="email" name="from_email" required autoComplete="email" className={claseCampo} />
+            </label>
+            <label className="block">
+              <span className="text-sm font-semibold">Mensaje</span>
+              <textarea name="message" required rows="6" maxLength={1000} className={claseCampo} />
+            </label>
+          </div>
+
+          <button type="submit" disabled={estado === 'enviando'} className="boton-primario mt-6 w-full disabled:opacity-60 sm:w-auto">
+            {estado === 'enviando' ? 'Enviando…' : 'Enviar mensaje'}
+          </button>
+
+          <p role="status" aria-live="polite" className="mt-4 text-sm">
+            {estado === 'enviado' && <span className="text-green-700">¡Gracias! Recibimos tu mensaje.</span>}
+            {estado === 'error' && (
+              <span className="text-rojo">
+                No pudimos enviar el mensaje. Probá de nuevo o escribinos por WhatsApp.
+              </span>
+            )}
+          </p>
+        </form>
+      </section>
+    </>
   )
 }

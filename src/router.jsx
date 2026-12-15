@@ -1,29 +1,27 @@
-import { createBrowserRouter } from "react-router-dom";
-import MainLayout from "./layouts/MainLayout";
-import Home from "./pages/Home";
-import Sobre from "./pages/SobreNosotros";
-import Eventos from "./pages/Eventos";
-import Cursos from "./pages/Cursos"
-import Contacto from "./pages/Contacto";
-import NotFound from "./pages/NotFound";
-import DetalleEvento from "./pages/DetalleEvento";
+import { createBrowserRouter } from 'react-router-dom'
+import Layout from './layouts/Layout'
+import Home from './pages/Home'
+import SobreNosotros from './pages/SobreNosotros'
+import Eventos from './pages/Eventos'
+import DetalleEvento from './pages/DetalleEvento'
+import Cursos from './pages/Cursos'
+import Contacto from './pages/Contacto'
+import NotFound from './pages/NotFound'
 
 const router = createBrowserRouter([
-    {
-        path: "/", 
-        element: <MainLayout />,
-        children: [
-            { path: "/", element: <Home /> },
-            { path: "/index", element: <Home /> },
-            { path: "/inicio", element: <Home /> },
-            { path: "/sobre", element: <Sobre />},
-            { path: "/eventos", element: <Eventos /> },
-            { path: "/cursos", element: <Cursos /> },
-            { path: "/contacto", element: <Contacto /> },
-            { path: "/", element: <NotFound /> },
-            { path: "/detalle/:evento_id", element: <DetalleEvento /> }
-        ]
-    }
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'sobre', element: <SobreNosotros /> },
+      { path: 'eventos', element: <Eventos /> },
+      { path: 'eventos/:id', element: <DetalleEvento /> },
+      { path: 'cursos', element: <Cursos /> },
+      { path: 'contacto', element: <Contacto /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
 ])
 
 export default router

@@ -1,12 +1,22 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  mode: 'jit',
-  purge: [
-      './src/**/*.{js,jsx,ts,tsx}'
-  ],
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
-      extend: {}
+    extend: {
+      colors: {
+        papel: '#FBF8F3',
+        arena: '#F1EBE1',
+        tinta: '#1F1D1B',
+        piedra: '#5F5953',
+        rojo: { DEFAULT: '#C8102E', oscuro: '#A30D25', suave: '#FBE9EB' },
+        azul: '#6F8FBF',
+      },
+      fontFamily: {
+        serif: ['"Noto Serif JP"', 'Georgia', 'serif'],
+        sans: ['"Noto Sans"', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: { texto: '68ch' },
+    },
   },
-  variants: {},
-  plugins: []
+  plugins: [],
 }

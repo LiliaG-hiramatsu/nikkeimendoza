@@ -1,8 +1,20 @@
-# React + Vite
+# Asociación Nikkei Mendoza
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web de la Asociación Nikkei Mendoza. React + Vite + Tailwind CSS.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+## Editar contenido
+
+- **Eventos:** `src/data/eventos.js`. Los eventos con fecha futura aparecen solos en "Próximos".
+- **Datos de contacto, comisión y redes:** `src/data/sitio.js`.
+- **Imágenes:** `public/img/` (idealmente menos de 300 KB cada una).
+
+## Publicación
+
+Vercel publica automáticamente la rama `main`. El archivo `vercel.json` hace que los links directos (por ejemplo `/eventos`) funcionen.
